@@ -142,9 +142,12 @@ struct PowerWidgetView: View {
                 Button(intent: RefreshPowerIntent()) {
                     Image(systemName: "arrow.clockwise")
                         .font(.caption.weight(.bold))
+                        .frame(width: 24, height: 24)
+                        .background(.quaternary.opacity(0.6), in: Circle())
+                        .contentShape(Circle())
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.primary)
             }
 
             if family == .systemSmall {
@@ -182,7 +185,7 @@ struct PowerWidgetView: View {
                     Spacer()
                     Text("Battery: \(m.batteryPct)%")
                     Text("•")
-                    Text(m.timestamp, style: .time)
+                    Text(m.timestamp.formatted(date: .omitted, time: .standard))
                 }
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(.secondary)
